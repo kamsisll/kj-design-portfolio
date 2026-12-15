@@ -1,10 +1,10 @@
 name: Validate and deploy
 
-# Every push to main is validated. Only a passing validation can deploy.
+# Every push to any branch (and every pull request) is validated.
+# Only a passing validation on main can deploy.
 # To roll back: Actions > "Validate and deploy" > Run workflow > type an earlier tag (for example V1.0).
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -54,7 +54,7 @@ jobs:
   deploy:
     name: Publish to GitHub Pages
     needs: validate
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
