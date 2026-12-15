@@ -66,6 +66,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref || github.sha }}
+          fetch-depth: 0
+      - name: Record exactly what is being deployed
+        run: |
+          echo "Deploying **$(git describe --tags --always)** (commit $(git rev-parse --short HEAD)); requested ref: '${{ inputs.ref }}'" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
