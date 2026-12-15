@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 199 225" role="img" aria-labelledby="title">
+  <title id="title">KJ monogram</title>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="51" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3d5aa"/>
+      <stop offset=".29" stop-color="#c99d6d"/>
+      <stop offset=".76" stop-color="#a4774e"/>
+      <stop offset="1" stop-color="#dfb47c"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 8) scale(1) translate(-683 -51)" fill="url(#metal)">
+    <path d="M683 51H740V53C724 53 719 57 719 71V138 L791 72C798 65 802 61 799 57C797 54 793 53 785 53V51H834V53 C822 53 813 58 802 68L746 119L828 202 C820 198 813 199 809 205L735 126L719 141V180 C719 194 723 199 738 199V201H683V199 C698 199 703 195 703 180V71C703 57 699 53 683 53Z"/>
+    <path d="M812 95H866V97C851 97 847 102 847 116V196 C847 220 841 236 827 247C815 257 802 260 788 260 C765 260 747 251 741 232C734 213 749 195 776 179L777 180 C755 196 750 213 755 229C759 246 772 258 790 258 C811 258 824 245 829 223C831 215 831 206 831 196V116 C831 102 827 97 812 97Z"/>
+  </g>
+</svg>

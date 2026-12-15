@@ -1,0 +1,74 @@
+name: Validate and deploy
+
+# Every push to main is validated. Only a passing validation can deploy.
+# To roll back: Actions > "Validate and deploy" > Run workflow > type an earlier tag (for example V1.0).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Tag or commit to deploy (leave empty for the latest main)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate the website files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Release checks (blocking)
+        # file types, no private or development files, links, images, alt text,
+        # titles, descriptions, canonical URLs, Open Graph, sitemap, robots.txt, contact details
+        run: python tools/check_site.py site
+
+  external-links:
+    name: External links (report only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/check_site.py site --external
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site        # only this folder is ever published
+      - id: deployment
+        uses: actions/deploy-pages@v5

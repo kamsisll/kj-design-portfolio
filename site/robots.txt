@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kamsisll.github.io/kj-design-portfolio/sitemap.xml

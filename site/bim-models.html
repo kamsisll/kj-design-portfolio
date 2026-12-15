@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIM Models | Kamden Johnson, KJ Design</title>
+<meta name="description" content="Interactive Revit BIM model of Mountain Residence — House 2 by Kamden Johnson. Drag to turn it; switch between clay and line views.">
+<meta name="theme-color" content="#0A0A09">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Kamden Johnson, KJ Design">
+<meta property="og:title" content="BIM Models | Kamden Johnson, KJ Design">
+<meta property="og:description" content="Interactive Revit BIM model of Mountain Residence — House 2 by Kamden Johnson. Drag to turn it; switch between clay and line views.">
+<link rel="canonical" href="https://kamsisll.github.io/kj-design-portfolio/bim-models.html">
+<meta property="og:url" content="https://kamsisll.github.io/kj-design-portfolio/bim-models.html">
+<meta property="og:image" content="https://kamsisll.github.io/kj-design-portfolio/images/brand/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Twinmotion render of the Mountain Residence beside the name Kamden Johnson, KJ Design">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BIM Models | Kamden Johnson, KJ Design">
+<meta name="twitter:description" content="Interactive Revit BIM model of Mountain Residence — House 2 by Kamden Johnson. Drag to turn it; switch between clay and line views.">
+<meta name="twitter:image" content="https://kamsisll.github.io/kj-design-portfolio/images/brand/og-card.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="images/brand/monogram-light.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css?v=9">
+<link rel="stylesheet" href="css/pages.css?v=9">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-hd">
+  <a class="brand" href="index.html" aria-label="Kamden Johnson, KJ Design, home"><img class="m" src="images/brand/monogram-light.svg" alt=""><img class="w" src="images/brand/wordmark-light.svg" alt=""></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-resume" href="resume.html">Résumé</a></nav>
+</header>
+<main id="main">
+<section class="ph"><p class="eyebrow">Academic portfolio · 05</p><h1>BIM Models<i>.</i></h1><p class="lede">Mountain Residence — House 2 as a Revit model you can turn, shown as solid clay or as every edge.</p></section>
+<section class="sec"><div class="viewer" id="viewer">
+  <div class="vfall"><img src="images/house-2/render-tm-exterior.jpg" alt="Twinmotion exterior render of the Mountain Residence"></div>
+  <canvas id="c" tabindex="0" role="img" aria-label="Interactive 3D model of the Mountain Residence, from my Revit export. Drag to turn it."></canvas>
+  <div class="vhint" id="vhint">Drag to turn the model.</div>
+  <div class="vctl" role="group" aria-label="Model view">
+    <button type="button" id="mClay" aria-pressed="true">Clay</button>
+    <button type="button" id="mLines" aria-pressed="false">Lines</button>
+    <button type="button" id="mReset">Reset view</button>
+  </div>
+</div>
+<p class="cap">Clay and Lines are two views of the same Revit geometry.</p></section>
+<section class="sec alt"><ul class="facts"><li><b>Project</b>Mountain Residence — House 2</li><li><b>Course</b>BIM I, BYU–Idaho</li><li><b>Software</b>Revit 2025, Twinmotion</li><li><b>Model</b>My Revit export, unchanged</li></ul>
+<p style="margin-top:34px">Read the full project, with renderings and construction sheets, in the case study.</p><a class="btn" href="mountain-residence.html">Open the case study</a></section><nav class="pn" aria-label="More disciplines"><a href="cad-drawings.html"><small>← Previous</small><span>CAD Drawings</span></a><a href="interior-design.html"><small>Next →</small><span>Interior Design</span></a></nav>
+</main>
+<footer class="site-ft">
+  <div><b>Kamden Johnson</b><p>KJ Design<br>Virtual Design and Construction · BIM · Interior Design<br>Brigham Young University–Idaho</p></div>
+  <div><b>Explore</b><p><a href="work.html">Work</a><br><a href="resume.html">Résumé</a><br><a href="about.html">About</a><br><a href="contact.html">Contact</a></p></div>
+  <div><b>Contact</b><p><a href="mailto:Joh24040@byui.edu">Joh24040@byui.edu</a><br><a href="tel:+12087165575">(208) 716-5575</a><br><a href="https://www.linkedin.com/in/kamden-j-599736219">LinkedIn</a></p></div>
+</footer>
+<script src="js/site.js?v=9"></script>
+<script src="js/house-model.js"></script>
+<script src="js/kj4-engine.js"></script>
+<script>
+(function(){
+  var c=document.getElementById('c'),S=KJ4.make(c),ok=S&&S.start();
+  if(!ok){document.documentElement.classList.add('no3d');return;}
+  window.KJ_S=S;var CAM={yaw:.62,pitch:.26,fov:32,zoom:2.0,sx:0,sy:0,tx:0,ty:0,tz:0};
+  var BTN={clay:document.getElementById('mClay'),lines:document.getElementById('mLines')};
+  function mode(m){var clay=m==='clay';
+    S.set({w1:clay?1:0,w2:0,edgeOp:clay?.55:1,edgeAlways:1,shadow:clay?.6:0,ground:0,light:.35,glow:0,exposure:1.04,explode:0,scan:0,clayTone:0});
+    BTN.clay.setAttribute('aria-pressed',clay);BTN.lines.setAttribute('aria-pressed',!clay);}
+  function reset(){S.interactive(false);S.set(CAM);mode(BTN.clay.getAttribute('aria-pressed')==='true'?'clay':'lines');var once=function(){c.removeEventListener('kj4-frame',once);S.interactive(true);};c.addEventListener('kj4-frame',once);}
+  reset();
+  BTN.clay.onclick=function(){mode('clay')};BTN.lines.onclick=function(){mode('lines')};
+  document.getElementById('mReset').onclick=reset;
+})();
+</script>
+</body>
+</html>

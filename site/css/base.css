@@ -1,0 +1,33 @@
+/* KJ Design Integration: shared base. Noir Forest palette. Fonts are local (OFL). */
+@font-face{font-family:"Baskervville";src:url("../fonts/baskervville.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("../fonts/dm-sans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+:root{--forest:#162016;--olive:#2A2A25;--walnut:#4A3427;--brass:#A4774E;--brass-hi:#C9A47A;--espresso:#332016;--ink:#0A0A09;--ivory:#F1ECE2;
+  --sans:"DM Sans",system-ui,sans-serif;--serif:"Baskervville",Georgia,serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;font-family:var(--sans);color:var(--ivory);background:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--brass-hi);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ivory);color:var(--ink);padding:10px 14px;z-index:99;font:500 14px/1 var(--sans)}.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* ---- shared header: identical on every page, including Home ---- */
+.site-hd{position:sticky;top:0;z-index:60;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(18px,4vw,64px);background:rgba(10,10,9,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,164,122,.22)}
+.site-hd .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.site-hd .brand img.m{height:34px;width:auto}.site-hd .brand img.w{height:15px;width:auto;opacity:.92}
+.site-hd nav{display:flex;align-items:center;gap:clamp(22px,3.4vw,52px)}
+.site-hd nav a{font:500 12.5px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;text-decoration:none;color:var(--brass-hi);padding:10px 0;border-bottom:1px solid transparent}
+.site-hd nav a:hover{color:var(--ivory)}
+.site-hd nav a[aria-current="page"]{border-bottom-color:var(--brass-hi)}
+.menu-btn{display:none;cursor:pointer;background:none;color:var(--brass-hi);font:500 12.5px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;padding:11px 14px;border:1px solid rgba(201,164,122,.6);border-radius:0}
+@media(max-width:760px){.site-hd .brand img.w{display:none}.menu-btn{display:block}.site-hd nav{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:flex-start;gap:0;background:#0a0a09;border-bottom:1px solid rgba(201,164,122,.25);padding:6px clamp(18px,4vw,64px) 16px}.site-hd nav.open{display:flex}.site-hd nav a{width:100%;padding:17px 0;font-size:14px;border-bottom:1px solid rgba(201,164,122,.14)}.site-hd nav a[aria-current="page"]{border-bottom-color:var(--brass-hi)}}
+.site-ft{background:#070706;padding:56px clamp(18px,4vw,64px) 64px;border-top:1px solid rgba(201,164,122,.22);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font:400 14px/1.8 var(--sans);color:#a79d8b}
+.site-ft a{color:#d8cfbf}.site-ft b{display:block;font:500 12px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--brass-hi);margin-bottom:12px}
+.site-ft p{font-size:14px;color:#a79d8b;margin:0}
+@media(max-width:760px){.site-ft{grid-template-columns:1fr}}
+/* résumé button: a fifth, visually distinct header control (the four main nav items are unchanged) */
+.site-hd nav a.nav-resume{border:1px solid rgba(201,164,122,.75);padding:10px 16px}
+.site-hd nav a.nav-resume:hover,.site-hd nav a.nav-resume:focus-visible{background:var(--brass-hi);color:var(--ink)}
+.site-hd nav a.nav-resume[aria-current="page"]{background:var(--brass-hi);color:var(--ink);border-color:var(--brass-hi)}
+@media(max-width:760px){.site-hd nav a.nav-resume{width:auto;margin-top:16px;padding:14px 22px}}
